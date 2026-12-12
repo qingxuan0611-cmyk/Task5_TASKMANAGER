@@ -50,3 +50,5 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 end
 gem 'prebake'
+
+gem "rspec-rails", "~> 8.1"

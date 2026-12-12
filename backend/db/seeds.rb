@@ -1,11 +1,3 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
-Task.create(title: "Finish Task 5 Assignment", description: "Write code and push to GitHub", completed: false)
-Task.create(title: "Buy groceries", description: "Milk, eggs, bread", completed: true)
+user = User.create!(name: "Admin", email: "admin@test.com")
+Task.create!(title: "Finish Task 6", description: "Write code and push to GitHub", completed: false, user: user)
+Task.create!(title: "Buy groceries", description: "Milk, eggs, bread", completed: true, user: user)

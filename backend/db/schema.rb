@@ -10,12 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_131520) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_145553) do
   create_table "tasks", force: :cascade do |t|
     t.string "title"
     t.text "description"
     t.boolean "completed"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["completed"], name: "index_tasks_on_completed"
+    t.index ["created_at"], name: "index_tasks_on_created_at"
+    t.index ["user_id"], name: "index_tasks_on_user_id"
   end
+
+  create_table "users", force: :cascade do |t|
+    t.string "name"
+    t.string "email"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "tasks", "users", on_delete: :cascade
 end
