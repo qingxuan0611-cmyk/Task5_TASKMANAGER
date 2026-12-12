@@ -5,7 +5,7 @@ module Api
       rescue_from ActiveRecord::RecordInvalid, with: :unprocessable_entity
 
       def index
-        tasks = Task.includes(:user).all
+        tasks = Task.all
         
         tasks = tasks.where(completed: params[:completed]) if params[:completed].present?
         
@@ -48,7 +48,7 @@ module Api
       private
 
       def task_params
-        params.require(:task).permit(:title, :description, :completed, :user_id)
+        params.require(:task).permit(:title, :description, :completed)
       end
 
       def not_found

@@ -1,27 +1,22 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import TaskList from './TaskList';
+import TaskForm from './TaskForm';
 
 function App() {
-  const [tasks, setTasks] = useState([])
-
-  useEffect(() => {
-    axios.get('http://localhost:3000/tasks')
-      .then(response => setTasks(response.data))
-      .catch(error => console.error("Error fetching data:", error))
-  }, [])
-
   return (
-    <div style={{ padding: '50px', fontFamily: 'sans-serif' }}>
-      <h1>My Task Manager 🚀</h1>
-      <ul>
-        {tasks.map(task => (
-          <li key={task.id} style={{ margin: '10px 0', fontSize: '18px' }}>
-            <strong>{task.title}</strong> - {task.completed ? "✅ Done" : "⏳ Pending"}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+    <BrowserRouter>
+      <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+        <nav style={{ marginBottom: '20px' }}>
+          <Link to="/" style={{ marginRight: '10px' }}>Task List</Link>
+          <Link to="/new">Create Task</Link>
+        </nav>
+        <Routes>
+          <Route path="/" element={<TaskList />} />
+          <Route path="/new" element={<TaskForm />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
