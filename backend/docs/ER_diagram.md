@@ -1,48 +1,43 @@
-\# Database Schema \& ER Diagram
+# Database Schema & ER Diagram
 
+## Tables
 
+### users
+- **Purpose:** Stores user account information.
+- **Columns:**
+  - id (Primary Key)
+  - name (string)
+  - email (string)
+  - created_at, updated_at (timestamps)
 
-\## ER Diagram
+### tasks
+- **Purpose:** Stores to-do items.
+- **Columns:**
+  - id (Primary Key)
+  - title (string, required by model validation)
+  - description (text)
+  - completed (boolean, indexed)
+  - created_at, updated_at (timestamps, indexed on created_at)
 
-\- \*\*User (1) ---- (N) Task\*\*
+## Relationship Note
+Migration `RemoveUserIdFromTasks` removed the `user_id` column, so `users` and `tasks` are independent tables and tasks are standalone to-do items.
 
-&#x20; - A User has many Tasks.
-
-&#x20; - A Task belongs to a User.
-
-
-
-\## Table Descriptions
-
-
-
-\### 1. Users Table
-
-\- \*\*Purpose\*\*: Stores user account information.
-
-\- \*\*Key Columns\*\*: 
-
-&#x20; - `id` (Primary Key)
-
-&#x20; - `email` (String, unique index)
-
-\- \*\*Relationships\*\*: Has many `Tasks`.
-
-
-
-\### 2. Tasks Table
-
-\- \*\*Purpose\*\*: Stores to-do items created by users.
-
-\- \*\*Key Columns\*\*: 
-
-&#x20; - `id` (Primary Key)
-
-&#x20; - `title` (String, NOT NULL)
-
-&#x20; - `completed` (Boolean, indexed for filtering)
-
-&#x20; - `user\_id` (Foreign Key referencing Users, `on\_delete: :cascade`)
-
-\- \*\*Relationships\*\*: Belongs to a `User`.
-
+## ER Diagram
+~~~mermaid
+erDiagram
+    USERS {
+      int id PK
+      string name
+      string email
+      datetime created_at
+      datetime updated_at
+    }
+    TASKS {
+      int id PK
+      string title
+      text description
+      boolean completed
+      datetime created_at
+      datetime updated_at
+    }
+~~~

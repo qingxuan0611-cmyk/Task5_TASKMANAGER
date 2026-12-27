@@ -1,3 +1,3 @@
-user = User.create!(name: "Admin", email: "admin@test.com")
-Task.create!(title: "Finish Task 6", description: "Write code and push to GitHub", completed: false, user: user)
-Task.create!(title: "Buy groceries", description: "Milk, eggs, bread", completed: true, user: user)
+User.find_or_create_by!(email: "admin@test.com") { |u| u.name = "Admin" }
+Task.find_or_create_by!(title: "Finish Task 6") { |t| t.description = "Write code and push to GitHub"; t.completed = false }
+Task.find_or_create_by!(title: "Buy groceries") { |t| t.description = "Milk, eggs, bread"; t.completed = true }
